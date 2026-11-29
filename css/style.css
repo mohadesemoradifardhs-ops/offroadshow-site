@@ -165,3 +165,24 @@ h1,h2,h3,.nav ul a,.page-title,.section-title,.foot .fh,.svc h2,.soon .en{font-f
 .foot,.copy,.event-info,.svc p,.split p,.about-card p,.lead,.page-sub{font-family:"Questrial",sans-serif}
 .about-card .more::after{content:" ←"}
 @media(min-width:1200px){.event-info{left:90px}}
+
+/* ---- پنجره‌ی «تماس با ما» مطابق سایت اصلی ---- */
+[hidden]{display:none!important}
+.cpanel{position:fixed;inset:0;z-index:100;display:flex;justify-content:flex-start}
+.cp-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.cp-box{position:relative;width:min(724px,100%);height:100%;overflow:auto;padding:70px 56px 50px;
+  background:linear-gradient(270deg,#480202 .9%,#000 100%);color:var(--text);animation:cpin .25s ease}
+@keyframes cpin{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+.cp-close{position:absolute;top:18px;left:22px;width:40px;height:40px;border-radius:50%;border:1px solid #444;background:transparent;color:var(--text);font-size:1.6rem;line-height:1;cursor:pointer}
+.cp-close:hover{border-color:var(--accent);color:var(--accent)}
+.cp-box h2{font-family:"Montserrat",sans-serif;font-weight:400;font-size:1.9rem;margin-bottom:26px}
+.cp-box h3{font-family:"Montserrat",sans-serif;font-weight:400;font-size:1.25rem;margin:26px 0 12px}
+.cp-row,.cp-card{background:#f2f2f0;color:#000;border-radius:2px}
+.cp-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 24px;font-family:"Montserrat",sans-serif;font-size:1rem}
+.cp-row a,.cp-card span{font-family:"Questrial",sans-serif;font-size:1.1rem}
+.cp-row a:hover,.cp-card:hover{background:#fff}
+.cp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cp-card{display:flex;flex-direction:column;align-items:center;padding:12px 8px;text-align:center;font-family:"Montserrat",sans-serif}
+.cp-card b{font-weight:400;font-size:.98rem}
+.cp-addr{margin-top:34px;font-family:"Montserrat",sans-serif;line-height:1.9}
+@media(max-width:700px){.cp-box{padding:70px 20px 40px}.cp-grid{grid-template-columns:minmax(0,1fr)}.cp-row{flex-direction:column;align-items:flex-start;gap:4px}}
