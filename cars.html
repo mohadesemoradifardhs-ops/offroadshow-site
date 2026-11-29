@@ -30,7 +30,7 @@
     <li><a class="active" aria-current="page" href="/cars">خودروها</a></li>
     <li><a  href="/services">خدمات</a></li>
     <li><a  href="/about">درباره ما</a></li>
-    <li><a href="#contact">تماس با ما</a></li>
+    <li><a href="#contact" data-contact>تماس با ما</a></li>
   </ul>
   <button class="menu-btn" aria-label="منو" aria-controls="menu" aria-expanded="false">منو</button>
   <a class="brand" href="/" aria-label="آفرودشو - صفحه اصلی"><img src="images/logo.png" alt="Offroad Show" width="160" height="65"></a>
@@ -60,6 +60,24 @@
   <div class="fbrand"><img src="images/logo-footer.png" alt="Offroad Show" width="150" height="61" loading="lazy"><p>خرید و فروش انواع خودرو</p></div>
 </div></footer>
 <div class="copy" aria-hidden="true"></div>
-<a class="fab" href="#contact" aria-label="تماس با ما"><span>تماس با ما</span></a>
+<div class="cpanel" id="contact-panel" role="dialog" aria-modal="true" aria-labelledby="cp-title" hidden>
+  <div class="cp-backdrop" data-close></div>
+  <div class="cp-box">
+    <button class="cp-close" type="button" aria-label="بستن" data-close>×</button>
+    <h2 id="cp-title">تماس با ما</h2>
+    <div class="cp-row"><span>تلفن ثابت مجموعه</span><a class="ltr" href="tel:+982122220341">021-22220341</a></div>
+    <h3>واحد پذیرش خودرو</h3>
+    <div class="cp-row"><span>واتسپ جهت ارسال مشخصات خودرو</span><a class="ltr" href="https://wa.me/989121460060" rel="noopener">0912 14 600 60</a></div>
+    <h3>کارشناسان فروش</h3>
+    <div class="cp-grid">
+      <a class="cp-card" href="tel:+989102900549"><b>حسین سالدیده</b><span class="ltr">09102900549</span></a>
+      <a class="cp-card" href="tel:+989102900548"><b>مجتبی سالدیده</b><span class="ltr">09102900548</span></a>
+      <a class="cp-card" href="tel:+989102900547"><b>امیرحسین خدابنده‌لو</b><span class="ltr">09102900547</span></a>
+    </div>
+    <p class="cp-addr">آدرس: تهران، ولنجک، خیابان چهاردهم، مجتمع توچال، مجموعه آفرودشو</p>
+  </div>
+</div>
+
+<a class="fab" href="#contact" data-contact aria-label="تماس با ما"><span>تماس با ما</span></a>
 </body>
 </html>
