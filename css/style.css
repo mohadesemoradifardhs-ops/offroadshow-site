@@ -1,0 +1,92 @@
+/* آفرودشو - استایل اصلی. بدون وابستگی به CDN/فونت خارجی (سازگار با شبکه ایران) */
+:root{
+  --bg:#0f1210; --bg2:#171c18; --card:#1d241f; --line:#2a342d;
+  --text:#eef1ec; --muted:#a9b3aa; --accent:#e02b23; --accent2:#ff5a4f;
+  --radius:14px; --max:1100px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Vazirmatn","Vazir","IRANSans","Tahoma","Segoe UI",Arial,sans-serif;
+  background:var(--bg);color:var(--text);line-height:2;font-size:17px;
+}
+a{color:inherit;text-decoration:none}
+.container{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+/* هدر */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(15,18,16,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{font-weight:800;font-size:1.3rem;color:var(--accent2);letter-spacing:.5px}
+.brand small{display:block;font-size:.65rem;color:var(--muted);font-weight:400;line-height:1}
+.nav ul{display:flex;gap:26px;list-style:none}
+.nav a{color:var(--muted);transition:.2s}
+.nav a:hover,.nav a.active{color:var(--accent2)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);
+  padding:6px 12px;border-radius:8px;font:inherit;cursor:pointer}
+
+/* دکمه‌ها */
+.btn{display:inline-block;padding:11px 26px;border-radius:999px;font-weight:700;
+  background:var(--accent);color:#fff;transition:.2s;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn:hover{background:var(--accent2)}
+.btn.ghost{background:transparent;color:var(--accent2);border:1px solid var(--accent)}
+.btn.ghost:hover{background:var(--accent);color:#fff}
+
+/* هیرو */
+.hero{padding:90px 0 80px;text-align:center;
+  background:linear-gradient(rgba(15,18,16,.55),var(--bg)),url("../images/hero.jpg") center/cover no-repeat}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.5;margin-bottom:14px}
+.hero .tag{color:var(--accent2);letter-spacing:3px;font-size:.9rem;direction:ltr;margin-bottom:18px}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto 28px}
+.hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* رویداد */
+.event{margin:-30px auto 0;position:relative}
+.event-box{background:var(--card);border:1px solid var(--accent);border-radius:var(--radius);
+  padding:26px;text-align:center}
+.event-box h3{color:var(--accent2);margin-bottom:6px}
+.event-box .when{font-size:1.25rem;font-weight:700}
+
+/* بخش‌ها */
+section.block{padding:64px 0}
+section.alt{background:var(--bg2)}
+h2.title{font-size:1.7rem;margin-bottom:10px;color:var(--accent2)}
+.lead{color:var(--muted);max-width:760px;margin-bottom:34px}
+.page-head{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+.page-head h1{font-size:2rem;color:var(--accent2)}
+.prose p{margin-bottom:16px;color:#dfe5dd}
+.prose h2{margin:34px 0 10px;color:var(--accent2);font-size:1.4rem}
+
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{color:var(--accent2);margin-bottom:8px;font-size:1.1rem;line-height:1.7}
+.card p{color:var(--muted);font-size:.95rem;line-height:1.9}
+.num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent);
+  color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+
+.steps{counter-reset:s;list-style:none;display:grid;gap:14px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 20px}
+.steps li::before{counter-increment:s;content:counter(s);color:var(--accent);font-weight:800;margin-left:12px}
+
+.soon{text-align:center;padding:90px 20px;border:1px dashed var(--line);border-radius:var(--radius)}
+.soon .en{direction:ltr;font-size:2rem;color:var(--accent2);margin-bottom:8px;font-weight:800}
+
+/* فوتر / تماس */
+.site-footer{background:#0a0d0b;border-top:1px solid var(--line);padding:46px 0 20px;margin-top:40px}
+.foot{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.foot h4{color:var(--accent2);margin-bottom:8px}
+.foot p,.foot a{color:var(--muted);font-size:.95rem;display:block}
+.foot a:hover{color:var(--accent2)}
+.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+.copy{text-align:center;color:#6d776f;font-size:.85rem;margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+
+@media(max-width:760px){
+  .menu-btn{display:block}
+  .nav ul{display:none;position:absolute;top:68px;right:0;left:0;background:var(--bg);
+    flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+  .nav ul.open{display:flex}
+  .nav li a{display:block;padding:14px 20px;border-top:1px solid var(--line)}
+  .hero{padding:60px 0}
+}
+
+.brand img{display:block;width:auto;height:46px}
