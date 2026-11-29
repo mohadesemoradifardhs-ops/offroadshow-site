@@ -55,7 +55,7 @@ img{max-width:100%;display:block}
 /* خدمات */
 .page-title{text-align:center;padding:50px 24px 10px;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:500}
 .page-sub{text-align:center;color:var(--muted);padding:0 24px 40px;font-size:.95rem}
-.cards{max-width:var(--max);margin:0 auto 60px;padding:0 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cards{max-width:var(--max);margin:0 auto 60px;padding:0 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .svc{background:#1a1a1a;border-radius:14px;padding:24px 24px 30px;text-align:center}
 .svc img{width:100%;aspect-ratio:209/119;object-fit:cover;margin-bottom:18px}
 .svc h3{font-size:1rem;margin-bottom:10px;font-weight:600}
@@ -78,12 +78,9 @@ img{max-width:100%;display:block}
 .ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
 .copy{background:#0d0d0d;text-align:center;color:#6f6f6c;font-size:.8rem;padding:22px}
 
-/* دکمه شناور تماس */
-.fab{position:fixed;left:18px;bottom:18px;z-index:60;background:#fff;color:#111;border-radius:999px;padding:11px 20px;font-size:.9rem;box-shadow:0 4px 18px rgba(0,0,0,.45);display:flex;gap:8px;align-items:center}
-.fab::before{content:"✦";color:#111}
 
 @media(max-width:900px){
-  .cards{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .split,.about-card{flex-direction:column}
   .split.flip{flex-direction:column}
   .split .pic{min-height:320px;order:-1}
@@ -95,9 +92,59 @@ img{max-width:100%;display:block}
   .nav ul{display:none;position:absolute;top:80px;right:0;left:0;background:var(--bg);flex-direction:column;gap:0;border-bottom:1px solid #222}
   .nav ul.open{display:flex}
   .nav ul a{display:block;padding:14px 24px;border-top:1px solid #1d1d1d}
-  .cards{grid-template-columns:1fr}
+  .cards{grid-template-columns:minmax(0,1fr)}
   .foot{flex-direction:column;align-items:center;text-align:center}
   .foot h4{justify-content:center}
   .event-info{position:static;max-width:none;padding:18px 24px;background:#111}
   .event-logo{right:12px}
+}
+
+/* ---- بهبودها: جلوگیری از تداخل لوگو/دکمه شناور با متن ---- */
+html{scroll-padding-top:120px}
+.skip{position:absolute;right:8px;top:-60px;background:#fff;color:#000;padding:8px 14px;z-index:100;border-radius:6px}
+.skip:focus{top:8px}
+address{font-style:normal}
+/* دکمه شناور: کوچک، فقط آیکن؛ با رسیدن به فوتر پنهان می‌شود */
+.fab{display:none;position:fixed;left:16px;bottom:16px;z-index:60;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;
+  align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,.5);transition:opacity .2s,transform .2s}
+@media(min-width:1200px){.fab{display:flex}}
+.fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fab::before{content:"";width:22px;height:22px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z'/%3E%3C/svg%3E") center/contain no-repeat}
+.fab.hide{opacity:0;pointer-events:none;transform:scale(.8)}
+/* رویداد: گرادیان برای خوانایی متن و لوگو روی عکس، بدون تداخل */
+.event-img::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,0,0,.55),transparent 38%),linear-gradient(to top,rgba(0,0,0,.6),transparent 35%)}
+.event-info,.event-logo{z-index:2}
+.event-info{top:22px;left:28px;right:auto;max-width:min(320px,45%)}
+.event-logo{bottom:22px;right:28px;left:auto}
+.event-logo img{height:clamp(40px,6vw,70px)}
+.event-logo span{font-size:clamp(.55rem,1vw,.72rem)}
+/* کارت خدمات: تصاویر سفارشی */
+.svc img{border-radius:10px;background:#1c1c1c}
+/* موضوعات */
+.topics{padding-bottom:70px}
+.topics .lead{color:var(--muted);max-width:760px;margin:-10px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.chips a{display:block;padding:8px 16px;border:1px solid #333;border-radius:999px;font-size:.88rem;color:#dcdcda;transition:.2s}
+.chips a:hover{border-color:var(--accent);color:#fff;background:rgba(230,51,43,.12)}
+/* پرسش‌های متداول */
+.faq{padding-bottom:70px}
+.faq details{background:#1a1a1a;border-radius:10px;margin-bottom:10px;padding:0 20px}
+.faq summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:.95rem;list-style:none;position:relative;padding-left:28px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;left:0;top:10px;font-size:1.3rem;color:var(--accent)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{color:#cfcfcc;font-size:.9rem;padding:0 0 16px}
+.soon-fa{font-size:1.1rem;margin-bottom:14px}
+/* فوتر: لوگو سمت چپ، با فاصله از ستون‌ها */
+.fbrand{min-width:160px;order:1}
+@media(max-width:900px){.event-info{max-width:55%;font-size:.85rem}}
+@media(max-width:700px){
+  .event-img::after{background:linear-gradient(to top,rgba(0,0,0,.55),transparent 40%)}
+  .event-info{position:static;max-width:none;background:#111;padding:16px 24px}
+  .event-logo{position:static;background:#111;padding:6px 24px 18px;text-align:right}
+  .event-logo img{margin:0 0 0 auto}
+
 }
