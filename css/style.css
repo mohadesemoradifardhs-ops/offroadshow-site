@@ -150,3 +150,7 @@ address{font-style:normal}
 }
 .credits{padding:0 0 46px}
 .credits p{color:#8d8d8a;font-size:.78rem;line-height:1.9;border-top:1px solid #222;padding-top:18px}
+/* متن‌ها مطابق سایت اصلی: خطوط جدا برای آدرس و تاریخ */
+.event-info p{margin:0;font-weight:700;line-height:1.9}
+.event-info .when{display:inline-block;border-bottom:2px solid var(--accent);margin-top:6px}
+.soon .en{line-height:1.25}
