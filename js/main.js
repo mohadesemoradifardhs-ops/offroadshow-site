@@ -1,6 +1,13 @@
-// منوی موبایل
+// منوی موبایل: باز/بسته شدن و بستن بعد از کلیک روی لینک
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.querySelector('.menu-btn');
-  const list = document.querySelector('.nav ul');
-  if (btn && list) btn.addEventListener('click', () => list.classList.toggle('open'));
+  const list = document.getElementById('menu');
+  if (!btn || !list) return;
+  btn.addEventListener('click', () => {
+    const open = list.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  list.addEventListener('click', e => {
+    if (e.target.closest('a')) { list.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
 });
