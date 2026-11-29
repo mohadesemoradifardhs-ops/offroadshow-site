@@ -11,3 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target.closest('a')) { list.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
   });
 });
+
+// دکمه شناور تماس: وقتی فوتر دیده می‌شود پنهان شود تا روی اطلاعات تماس نیفتد
+document.addEventListener('DOMContentLoaded', () => {
+  const fab = document.querySelector('.fab');
+  const foot = document.getElementById('contact');
+  if (!fab || !foot || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(([e]) => fab.classList.toggle('hide', e.isIntersecting), { threshold: 0.05 }).observe(foot);
+});
