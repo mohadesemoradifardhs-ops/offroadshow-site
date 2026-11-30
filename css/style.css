@@ -133,13 +133,6 @@ address{font-style:normal}
 .chips a{display:block;padding:8px 16px;border:1px solid #333;border-radius:999px;font-size:.88rem;color:#dcdcda;transition:.2s}
 .chips a:hover{border-color:var(--accent);color:#fff;background:rgba(230,51,43,.12)}
 /* پرسش‌های متداول */
-.faq{padding-bottom:70px}
-.faq details{background:#1a1a1a;border-radius:10px;margin-bottom:10px;padding:0 20px}
-.faq summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:.95rem;list-style:none;position:relative;padding-left:28px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;left:0;top:10px;font-size:1.3rem;color:var(--accent)}
-.faq details[open] summary::after{content:"−"}
-.faq details p{color:#cfcfcc;font-size:.9rem;padding:0 0 16px}
 .soon-fa{font-size:1.1rem;margin-bottom:14px}
 /* فوتر: لوگو سمت چپ، با فاصله از ستون‌ها */
 .fbrand{min-width:160px;order:1}
@@ -186,3 +179,17 @@ h1,h2,h3,.nav ul a,.page-title,.section-title,.foot .fh,.svc h2,.soon .en{font-f
 .cp-card b{font-weight:400;font-size:.98rem}
 .cp-addr{margin-top:34px;font-family:"Montserrat",sans-serif;line-height:1.9}
 @media(max-width:700px){.cp-box{padding:70px 20px 40px}.cp-grid{grid-template-columns:minmax(0,1fr)}.cp-row{flex-direction:column;align-items:flex-start;gap:4px}}
+
+/* دسترس‌پذیری: حلقه‌ی فوکوس و کاهش حرکت */
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto 70px;padding:0 24px}
+.faq .section-title{text-align:center;padding:20px 0 26px}
+.faq details{background:#1a1a1a;border-radius:12px;margin-bottom:12px;padding:0 22px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-size:.98rem;line-height:1.9;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-size:1.4rem;line-height:1;flex:none}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{color:#cfcfcc;font-size:.9rem;line-height:2.1;padding:0 0 20px;font-family:"Questrial",sans-serif}
